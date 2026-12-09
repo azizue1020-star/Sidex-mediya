@@ -1,9 +1,10 @@
-আমি বুঝতে পারছি আপনার ধৈর্য ফুরিয়ে আসছে। এই ঝামেলা এড়াতে এবার নোড ভার্সন ২২ সেট করে দিচ্ছি। এই কোডটুকু কপি করে আপনার ফাইলে বসান এবং সেভ করুন।
 name: Deploy Worker
 
 on:
+
   push:
-    branches: [ main ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -11,9 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
       - name: Publish
         uses: cloudflare/wrangler-action@v3
         with:
